@@ -1,0 +1,62 @@
+body {
+    background-color: #f5f7fa;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: #111827;
+}
+
+.navbar-brand {
+    font-weight: 600;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.card h5 {
+    font-weight: 600;
+    color: #374151;
+}
+
+.card h2 {
+    font-weight: 700;
+    color: #2563eb;
+}
+
+textarea, input {
+    border-radius: 8px !important;
+}
+
+.btn-primary {
+    background-color: #2563eb;
+    border: none;
+    border-radius: 8px;
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-danger {
+    border-radius: 8px;
+}
+
+.dashboard-title {
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.chart-card {
+    padding: 20px;
+    height: 100%;
+}
+
+textarea.form-control {
+    font-size: 15px;
+    padding: 14px;
+}
+
+.alert {
+    font-size: 16px;
+}

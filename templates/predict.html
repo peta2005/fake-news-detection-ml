@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyze News | TruthGuard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0F172A;
+            --secondary: #1E293B;
+            --accent: #3B82F6;
+            --accent-light: #60A5FA;
+            --success: #10B981;
+            --danger: #EF4444;
+            --warning: #F59E0B;
+            --text-dark: #0F172A;
+            --text-muted: #64748B;
+            --bg-main: #F1F5F9;
+            --bg-card: #FFFFFF;
+            --border: #E2E8F0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-main);
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 16px 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            color: white !important;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon-small {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon-small svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        .btn-outline-light {
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            font-weight: 600;
+            padding: 8px 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-outline-light:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 900px;
+            padding: 48px 24px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .page-title {
+            font-family: 'Sora', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .page-subtitle {
+            color: var(--text-muted);
+            font-size: 18px;
+        }
+
+        /* Analysis Card */
+        .analysis-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            border: 1px solid var(--border);
+            margin-bottom: 32px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            font-size: 15px;
+            letter-spacing: 0.2px;
+        }
+
+        .form-control {
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: var(--bg-main);
+            resize: vertical;
+            min-height: 200px;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+            background: white;
+        }
+
+        .form-control::placeholder {
+            color: #94A3B8;
+        }
+
+        .char-count {
+            text-align: right;
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        .btn-analyze {
+            background: linear-gradient(135deg, var(--accent) 0%, #2563EB 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 16px 40px;
+            font-weight: 600;
+            font-size: 16px;
+            color: white;
+            width: 100%;
+            margin-top: 24px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-analyze::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-analyze:hover::before {
+            left: 100%;
+        }
+
+        .btn-analyze:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Result Card */
+        .result-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            border: 2px solid var(--border);
+            text-align: center;
+            animation: slideUp 0.5s ease;
+            margin-bottom: 24px;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .result-icon.fake {
+            background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+        }
+
+        .result-icon.real {
+            background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);
+        }
+
+        .result-icon svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        .result-icon.fake svg {
+            fill: #DC2626;
+        }
+
+        .result-icon.real svg {
+            fill: #059669;
+        }
+
+        .result-label {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .result-value {
+            font-family: 'Sora', sans-serif;
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .result-value.fake {
+            color: #DC2626;
+        }
+
+        .result-value.real {
+            color: #059669;
+        }
+
+        .confidence-section {
+            background: var(--bg-main);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 24px;
+        }
+
+        .confidence-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .confidence-bar {
+            background: var(--border);
+            border-radius: 8px;
+            height: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            border-radius: 8px;
+            transition: width 1s ease;
+            position: relative;
+        }
+
+        .confidence-fill.fake {
+            background: linear-gradient(90deg, #EF4444 0%, #DC2626 100%);
+        }
+
+        .confidence-fill.real {
+            background: linear-gradient(90deg, #10B981 0%, #059669 100%);
+        }
+
+        .confidence-value {
+            font-family: 'Sora', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 12px;
+            color: var(--text-dark);
+        }
+
+        .btn-back {
+            background: var(--bg-main);
+            border: 2px solid var(--border);
+            color: var(--text-dark);
+            font-weight: 600;
+            padding: 14px 32px;
+            border-radius: 12px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-back:hover {
+            background: white;
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 32px 16px;
+            }
+
+            .page-title {
+                font-size: 28px;
+            }
+
+            .analysis-card,
+            .result-card {
+                padding: 28px 20px;
+            }
+
+            .result-value {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <span class="navbar-brand">
+        <div class="logo-icon-small">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+        </div>
+        TruthGuard
+    </span>
+    <div>
+        <a href="/user_dashboard" class="btn btn-outline-light btn-sm">Dashboard</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <div class="page-header">
+        <h1 class="page-title">Analyze News Article</h1>
+        <p class="page-subtitle">Paste news text below to detect if it's real or fake</p>
+    </div>
+
+    {% if result %}
+    <!-- Result Display -->
+    <div class="result-card">
+        <div class="result-icon {% if result == 'FAKE NEWS' %}fake{% else %}real{% endif %}">
+            {% if result == 'FAKE NEWS' %}
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+            {% else %}
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+            {% endif %}
+        </div>
+
+        <div class="result-label">Analysis Result</div>
+        <div class="result-value {% if result == 'FAKE NEWS' %}fake{% else %}real{% endif %}">
+            {{ result }}
+        </div>
+
+        <div class="confidence-section">
+            <div class="confidence-label">Confidence Level</div>
+            <div class="confidence-bar">
+                <div class="confidence-fill {% if result == 'FAKE NEWS' %}fake{% else %}real{% endif %}" 
+                     style="width: {{ confidence }}%;"></div>
+            </div>
+            <div class="confidence-value">{{ confidence }}%</div>
+        </div>
+    </div>
+
+    <div class="text-center">
+        <a href="/predict" class="btn-back">Analyze Another Article</a>
+    </div>
+
+    {% else %}
+    <!-- Analysis Form -->
+    <div class="analysis-card">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">News Article Text</label>
+                <textarea 
+                    name="news" 
+                    class="form-control" 
+                    placeholder="Paste the news article content here..."
+                    required
+                    id="newsText"></textarea>
+                <div class="char-count">
+                    <span id="charCount">0</span> characters
+                </div>
+            </div>
+
+            <button type="submit" class="btn-analyze">
+                Analyze News
+            </button>
+        </form>
+    </div>
+    {% endif %}
+
+</div>
+
+<script>
+    // Character counter
+    const textarea = document.getElementById('newsText');
+    const charCount = document.getElementById('charCount');
+    
+    if (textarea) {
+        textarea.addEventListener('input', function() {
+            charCount.textContent = this.value.length;
+        });
+    }
+</script>
+
+</body>
+</html>
